@@ -8,17 +8,24 @@ La Mattel Intellivision en un RP2350, para pico-bootLoader, con la voz del Intel
 
 ## Placa
 
-Una **Waveshare RP2350-PiZero** (HW_CONFIG 7) con 8 MB de PSRAM soldados, con [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader). Es la unica placa en la que se ha probado. El codigo tambien compila para las placas HSTX de Frank, pero ahi no lo ha probado nadie todavia.
+Una **Waveshare RP2350-PiZero** (HW_CONFIG 7) con 8 MB de PSRAM soldados, con [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader). Es la única placa en la que se ha probado. El código también compila para las placas HSTX de Frank, pero ahí no lo ha probado nadie todavía.
 
-La imagen sale por HDMI, o por una pantalla ILI9341 si esta conectada: [cableado y tactil](https://github.com/SolverTwins/pico-bootLoader-extra/blob/main/docs/SCREEN.es.md).
+La imagen sale por HDMI, o por una pantalla ILI9341 si está conectada: [cableado y táctil](https://github.com/SolverTwins/pico-bootLoader-extra/blob/main/docs/SCREEN.es.md).
 
-**Overclock:** 504 MHz a 1,70 V, muy por encima de los limites oficiales del RP2350. No todos los chips lo aguantan. Lo usas bajo tu responsabilidad.
+> **Overclock: lee esto antes.** El programa pone el RP2350 a 504 MHz y 1,70 V. Ese voltaje queda muy fuera de lo que especifica el fabricante y a la larga puede dañar la placa. No todos los chips arrancan a esa velocidad. Y no todas las pantallas dan imagen: unas van bien, en otras tiembla o se corta, y algunas teles no enseñan nada. Lo usas bajo tu responsabilidad; un disipador ayuda con el calor, no con el voltaje.
+
+## Versión 0.9.6
+
+- El menú gráfico nuevo de Frank Hoedemakers, de pico_shared v1.0.
+- Se guarda más sonido por adelantado, contra los chasquidos que salían cuando una imagen tardaba demasiado.
+
+**Todavía no se ha probado en una placa**, solo en el PC y en un simulador de la placa. La versión anterior está en la rama `v0.9.5`.
 
 ## Instalar
 
 1. Prepara la tarjeta con [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader).
-2. Lo mas facil es el paquete completo de [pico-bootLoader-extra](https://github.com/SolverTwins/pico-bootLoader-extra/releases): lleva este programa, su dibujo en el menu y un script de Windows que copia tus juegos a su carpeta.
-3. A mano: copia el `.uf2` en `/emu/7` de la tarjeta y anade su linea a `/emu/console.txt`:
+2. Lo más fácil es el paquete completo de [pico-bootLoader-extra](https://github.com/SolverTwins/pico-bootLoader-extra/releases): lleva este programa, su dibujo en el menú y un script de Windows que copia tus juegos a su carpeta.
+3. A mano: copia el `.uf2` en `/emu/7` de la tarjeta y añade su línea a `/emu/console.txt`:
 
 ```
 picoIntellivision;intv;Intellivision
@@ -26,7 +33,7 @@ picoIntellivision;intv;Intellivision
 
 ## Archivos en la tarjeta
 
-| Archivo | Donde |
+| Archivo | Dónde |
 |---|---|
 | `exec.bin` y `grom.bin`, las ROM de la consola | `/BIOS` |
 | `sp0256-012.bin`: la voz, solo para los juegos de Intellivoice | `/BIOS` |
@@ -38,20 +45,20 @@ picoIntellivision;intv;Intellivision
 | Mando | Intellivision |
 |---|---|
 | Cruceta | Disco |
-| A | Boton de accion de arriba |
+| A | Botón de acción de arriba |
 | B, X | Botones de abajo a la izquierda y a la derecha |
 | START | Enter |
 | L | 1 |
-| SELECT | Ensena el teclado numerico: la cruceta mueve y A pulsa |
+| SELECT | Enseña el teclado numerico: la cruceta mueve y A pulsa |
 | SELECT + START | Ajustes, y salir del juego |
-| START + A | Imagenes por segundo |
+| START + A | Imágenes por segundo |
 
 ## Estado
 
-Probado en la RP2350-PiZero por Jose el 31 de diciembre de 2026. En el PC arrancan 28 de 29 cartuchos; el otro, *Dreadnaught Factor [a1]*, es una copia danada y sus otras versiones van. Casi todos los juegos preguntan algo al empezar: 1 y Enter. Si un juego no te hace caso, cambia *Controller* en los ajustes: algunos usan el mando derecho.
+Probado en la RP2350-PiZero por Jose el 31 de diciembre de 2026. En el PC arrancan 28 de 29 cartuchos; el otro, *Dreadnaught Factor [a1]*, es una copia dañada y sus otras versiones van. Casi todos los juegos preguntan algo al empezar: 1 y Enter. Si un juego no te hace caso, cambia *Controller* en los ajustes: algunos usan el mando derecho.
 
-## Algo va mal?
+## ¿Algo va mal?
 
-[Abre una incidencia](https://github.com/SolverTwins/pico-intellivision/issues/new/choose) y di que juego es, que pasa y que numero sale con START + A. Cada programa tiene su propia lista, para ir arreglando los juegos uno a uno.
+[Abre una incidencia](https://github.com/SolverTwins/pico-intellivision/issues/new/choose) y di qué juego es, qué pasa y qué número sale con START + A. Cada programa tiene su propia lista, para ir arreglando los juegos uno a uno.
 
-Como se compila, los creditos y la licencia: en el [README en ingles](README.md#building).
+Como se compila, los créditos y la licencia: en el [README en inglés](README.md#building).
